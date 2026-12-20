@@ -1,0 +1,12 @@
+admin@waslet.app
+owner@waslet.app
+driver@waslet.app
+customer1@example.com
+
+Test1234
+
+
+flutter run -d web-server --web-port=5000
+
+
+localhost:5000

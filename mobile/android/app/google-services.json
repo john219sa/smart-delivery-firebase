@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "390036453922",
+    "project_id": "smart-delivery-app-2ab76",
+    "storage_bucket": "smart-delivery-app-2ab76.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:390036453922:android:c8750fc92b47f9781ae87b",
+        "android_client_info": {
+          "package_name": "com.smartdelivery.smart_delivery"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAj-PDvZk0h3Mh2nMgsSao4hjxTFbj_-dI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

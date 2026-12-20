@@ -1,0 +1,81 @@
+# Waslet (وصلت) - Features & Screens
+
+Priority: P1 = Core, P2 = Professional, P3 = Wow factor
+
+## Shared (All Roles)
+- Splash and Onboarding (3 screens) [P1]
+- Role selection [P1]
+- Login, Sign up, OTP verification, Forgot/Reset password [P1]
+- Profile and Edit profile (per role, see Profiles) [P1]
+- Terms and Privacy, About the app [P1]
+- State screens: no internet, error, empty list, maintenance [P1]
+- Notifications [P2]
+- Settings: language (AR/EN), dark mode, notification preferences [P2]
+- Help and FAQ, Contact support [P2]
+- Delete account [P2]
+
+## Profiles
+- Customer: photo, contact info, saved addresses, wallet, loyalty level, order stats, referral code [P2]
+- Restaurant: logo and cover, cuisine, rating, working hours, branches, payout info [P2]
+- Driver: photo, rating, vehicle info, documents status, deliveries count, earnings summary [P2]
+- Admin: info, permissions, activity log, security [P2]
+- Public views: restaurant page (for customers), driver mini-card during tracking [P2]
+
+## Customer
+- Home: offers, categories, nearby restaurants [P1]
+- Search, search history, filters and sorting [P1]
+- All restaurants list [P1]
+- Restaurant page and menu [P1]
+- Meal details: extras and notes [P1]
+- Cart [P1]
+- Checkout: address, payment method, coupon [P1]
+- Order tracking [P1]
+- Order details and invoice, order history [P1]
+- Cancel order [P1]
+- Favorites [P2]
+- Offers and coupons [P2]
+- Live tracking on map [P2]
+- Rate restaurant and driver [P2]
+- Address management with map pin [P2]
+- Reorder [P2]
+- Chat and call with driver [P3]
+- Wallet and payment methods [P3]
+- Loyalty points [P3]
+- Refer a friend [P3]
+- Scheduled orders [P3]
+
+## Restaurant
+- Join request and document upload, pending review screen [P1]
+- Dashboard with sales stats [P1]
+- Orders: new, in progress, completed [P1]
+- Order details and status updates [P1]
+- Menu management: categories, meals, extras, images, prices [P1]
+- Toggle meal availability [P2]
+- Working hours [P2]
+- Reviews and replies [P2]
+- Earnings and payouts [P2]
+- Create offers and coupons [P3]
+- Branches management [P3]
+
+## Driver
+- Join request and document upload (ID, license, vehicle), pending review screen [P1]
+- Home with online/offline toggle [P1]
+- Nearby orders and order details [P1]
+- Delivery steps and delivery confirmation [P1]
+- Delivery history [P1]
+- Navigation on map [P2]
+- Earnings with chart [P2]
+- My ratings [P2]
+- Chat with customer [P3]
+- Withdraw earnings [P3]
+
+## Admin
+- Dashboard [P1]
+- Users management [P1]
+- Approve restaurant and driver requests [P1]
+- All orders monitoring [P1]
+- Categories management [P2]
+- Coupons and banners [P2]
+- Complaints and support tickets [P2]
+- Reports [P3]
+- System settings [P3]
