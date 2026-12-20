@@ -10,6 +10,7 @@ import 'package:smart_delivery/features/auth/presentation/auth_controller.dart';
 import 'package:smart_delivery/features/customer/application/cart_controller.dart';
 import 'package:smart_delivery/features/customer/application/customer_providers.dart';
 import 'package:smart_delivery/features/customer/presentation/widgets/customer_widgets.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -38,7 +39,10 @@ class ProfileScreen extends ConsumerWidget {
                     shape: BoxShape.circle,
                     gradient: LinearGradient(colors: AppGradients.button),
                   ),
-                  child: Text(userInitial(user?.fullName ?? ''), style: AppText.title(28, color: Colors.white)),
+                  child: Text(
+                    userInitial(user?.fullName ?? ''),
+                    style: AppText.title(28, color: Colors.white),
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -60,7 +64,10 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 14),
           wallet.when(
             loading: () => const LoadingView(),
-            error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(walletProvider)),
+            error: (e, _) => ErrorView(
+              error: e,
+              onRetry: () => ref.invalidate(walletProvider),
+            ),
             data: (w) => Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -71,7 +78,11 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 borderRadius: BorderRadius.circular(28),
                 boxShadow: [
-                  BoxShadow(color: AppColors.primary.withAlpha(80), blurRadius: 22, offset: const Offset(0, 10)),
+                  BoxShadow(
+                    color: AppColors.primary.withAlpha(80),
+                    blurRadius: 22,
+                    offset: const Offset(0, 10),
+                  ),
                 ],
               ),
               child: Column(
@@ -79,9 +90,19 @@ class ProfileScreen extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.account_balance_wallet_rounded, color: Colors.white),
+                      const Icon(
+                        Icons.account_balance_wallet_rounded,
+                        color: Colors.white,
+                      ),
                       const SizedBox(width: 8),
-                      Text('محفظتي', style: AppText.body(15, color: Colors.white, weight: FontWeight.w700)),
+                      Text(
+                        'محفظتي',
+                        style: AppText.body(
+                          15,
+                          color: Colors.white,
+                          weight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -89,9 +110,20 @@ class ProfileScreen extends ConsumerWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(Icons.stars_rounded, color: Color(0xFFFFD27A), size: 20),
+                      const Icon(
+                        Icons.stars_rounded,
+                        color: Color(0xFFFFD27A),
+                        size: 20,
+                      ),
                       const SizedBox(width: 6),
-                      Text('${w.loyaltyPoints} نقطة ولاء', style: AppText.body(14, color: Colors.white, weight: FontWeight.w700)),
+                      Text(
+                        '${w.loyaltyPoints} نقطة ولاء',
+                        style: AppText.body(
+                          14,
+                          color: Colors.white,
+                          weight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 16),
@@ -101,7 +133,8 @@ class ProfileScreen extends ConsumerWidget {
                         child: _WalletButton(
                           icon: Icons.add_card_rounded,
                           label: 'شحن الرصيد',
-                          onTap: () => showAppSheet<void>(context, const _TopupSheet()),
+                          onTap: () =>
+                              showAppSheet<void>(context, const _TopupSheet()),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -116,18 +149,69 @@ class ProfileScreen extends ConsumerWidget {
                               return;
                             }
                             try {
-                              await ref.read(customerRepositoryProvider).redeemPoints(points);
+                              await ref
+                                  .read(customerRepositoryProvider)
+                                  .redeemPoints(points);
                               ref.invalidate(walletProvider);
                               if (context.mounted) {
-                                showSnack(context, 'تم تحويل $points نقطة لرصيد ${egp(points / 10)}');
+                                showSnack(
+                                  context,
+                                  'تم تحويل $points نقطة لرصيد ${egp(points / 10)}',
+                                );
                               }
                             } on ApiException catch (e) {
-                              if (context.mounted) showSnack(context, e.message);
+                              if (context.mounted)
+                                showSnack(context, e.message);
                             }
                           },
                         ),
                       ),
                     ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          GestureDetector(
+            onTap: () => context.push('/customer/addresses'),
+            child: AppCard(
+              child: Row(
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withAlpha(25),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.location_on_rounded,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('عناويني', style: AppText.title(16)),
+                        Text(
+                          addresses.when(
+                            data: (a) => a.isEmpty
+                                ? 'لسه مضفتش عنوان'
+                                : a.map((e) => e.label).join('، '),
+                            loading: () => '...',
+                            error: (e, _) => '',
+                          ),
+                          style: AppText.body(13),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_left_rounded,
+                    color: AppColors.textMuted,
                   ),
                 ],
               ),
@@ -140,38 +224,14 @@ class ProfileScreen extends ConsumerWidget {
                 Container(
                   width: 46,
                   height: 46,
-                  decoration: BoxDecoration(color: AppColors.primary.withAlpha(25), shape: BoxShape.circle),
-                  child: const Icon(Icons.location_on_rounded, color: AppColors.primary),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('عناويني', style: AppText.title(16)),
-                      Text(
-                        addresses.when(
-                          data: (a) => a.isEmpty ? 'لسه مضفتش عنوان' : a.map((e) => e.label).join('، '),
-                          loading: () => '...',
-                          error: (e, _) => '',
-                        ),
-                        style: AppText.body(13),
-                      ),
-                    ],
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withAlpha(25),
+                    shape: BoxShape.circle,
                   ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          AppCard(
-            child: Row(
-              children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(color: AppColors.primary.withAlpha(25), shape: BoxShape.circle),
-                  child: const Icon(Icons.card_giftcard_rounded, color: AppColors.primary),
+                  child: const Icon(
+                    Icons.card_giftcard_rounded,
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -183,7 +243,10 @@ class ProfileScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                Text(user?.referralCode ?? '', style: AppText.title(16, color: AppColors.primaryDark)),
+                Text(
+                  user?.referralCode ?? '',
+                  style: AppText.title(16, color: AppColors.primaryDark),
+                ),
               ],
             ),
           ),
@@ -197,7 +260,9 @@ class ProfileScreen extends ConsumerWidget {
               foregroundColor: AppColors.error,
               side: const BorderSide(color: AppColors.error),
               minimumSize: const Size.fromHeight(54),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(27)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(27),
+              ),
             ),
             icon: const Icon(Icons.logout_rounded),
             label: const Text('تسجيل الخروج'),
@@ -209,7 +274,11 @@ class ProfileScreen extends ConsumerWidget {
 }
 
 class _WalletButton extends StatelessWidget {
-  const _WalletButton({required this.icon, required this.label, required this.onTap});
+  const _WalletButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -231,7 +300,14 @@ class _WalletButton extends StatelessWidget {
           children: [
             Icon(icon, color: Colors.white, size: 20),
             const SizedBox(width: 6),
-            Text(label, style: AppText.body(13.5, color: Colors.white, weight: FontWeight.w800)),
+            Text(
+              label,
+              style: AppText.body(
+                13.5,
+                color: Colors.white,
+                weight: FontWeight.w800,
+              ),
+            ),
           ],
         ),
       ),
@@ -284,23 +360,39 @@ class _TopupSheetState extends ConsumerState<_TopupSheet> {
                 onTap: () => setState(() => _amount = a),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 22,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
-                    gradient: _amount == a ? const LinearGradient(colors: AppGradients.button) : null,
+                    gradient: _amount == a
+                        ? const LinearGradient(colors: AppGradients.button)
+                        : null,
                     color: _amount == a ? null : const Color(0xFFFFFCF8),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: _amount == a ? Colors.transparent : AppColors.border),
+                    border: Border.all(
+                      color: _amount == a
+                          ? Colors.transparent
+                          : AppColors.border,
+                    ),
                   ),
                   child: Text(
                     egp(a),
-                    style: AppText.title(15, color: _amount == a ? Colors.white : AppColors.text),
+                    style: AppText.title(
+                      15,
+                      color: _amount == a ? Colors.white : AppColors.text,
+                    ),
                   ),
                 ),
               ),
           ],
         ),
         const SizedBox(height: 20),
-        PrimaryButton(label: 'شحن ${egp(_amount)}', onPressed: _topup, loading: _loading),
+        PrimaryButton(
+          label: 'شحن ${egp(_amount)}',
+          onPressed: _topup,
+          loading: _loading,
+        ),
       ],
     );
   }

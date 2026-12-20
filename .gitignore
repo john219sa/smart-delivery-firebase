@@ -161,3 +161,4 @@ serviceAccount*.json
 *.keystore
 key.properties
 .env
+hs_err_pid*.log

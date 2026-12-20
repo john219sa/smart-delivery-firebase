@@ -11,6 +11,7 @@ import 'package:smart_delivery/features/customer/application/cart_controller.dar
 import 'package:smart_delivery/features/customer/application/customer_providers.dart';
 import 'package:smart_delivery/features/customer/data/customer_models.dart';
 import 'package:smart_delivery/features/customer/presentation/widgets/customer_widgets.dart';
+import 'package:smart_delivery/features/customer/presentation/add_address_sheet.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({super.key});
@@ -34,7 +35,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   Future<void> _openAddAddress() async {
     final created = await showAppSheet<AddressModel>(
       context,
-      const _AddAddressSheet(),
+      const AddAddressSheet(),
     );
     if (created != null) {
       ref.invalidate(addressesProvider);
@@ -312,79 +313,6 @@ class _ChoiceCard extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _AddAddressSheet extends ConsumerStatefulWidget {
-  const _AddAddressSheet();
-
-  @override
-  ConsumerState<_AddAddressSheet> createState() => _AddAddressSheetState();
-}
-
-class _AddAddressSheetState extends ConsumerState<_AddAddressSheet> {
-  final _label = TextEditingController(text: 'البيت');
-  final _street = TextEditingController();
-  bool _loading = false;
-
-  @override
-  void dispose() {
-    _label.dispose();
-    _street.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save() async {
-    if (_label.text.trim().isEmpty || _street.text.trim().length < 3) {
-      showSnack(context, 'اكتب اسم العنوان وتفاصيله');
-      return;
-    }
-    setState(() => _loading = true);
-    try {
-      // Map pin selection is added later; for now a default Alexandria location is used
-      final created = await ref
-          .read(customerRepositoryProvider)
-          .addAddress(
-            label: _label.text.trim(),
-            street: _street.text.trim(),
-            lat: 31.2001,
-            lng: 29.9187,
-            isDefault: (ref.read(addressesProvider).value ?? const []).isEmpty,
-          );
-      if (mounted) Navigator.of(context).pop(created);
-    } on ApiException catch (e) {
-      if (mounted) showSnack(context, e.message);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('عنوان جديد', style: AppText.title(21)),
-        const SizedBox(height: 14),
-        AppTextField(
-          controller: _label,
-          label: 'اسم العنوان (البيت، الشغل...)',
-          icon: Icons.label_outline_rounded,
-        ),
-        const SizedBox(height: 12),
-        AppTextField(
-          controller: _street,
-          label: 'الشارع والمنطقة',
-          icon: Icons.location_on_outlined,
-        ),
-        const SizedBox(height: 18),
-        PrimaryButton(
-          label: 'حفظ العنوان',
-          onPressed: _save,
-          loading: _loading,
-        ),
-      ],
     );
   }
 }

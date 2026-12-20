@@ -33,6 +33,7 @@ import 'package:smart_delivery/features/admin/presentation/admin_dashboard_scree
 import 'package:smart_delivery/features/admin/presentation/admin_more_screen.dart';
 import 'package:smart_delivery/features/admin/presentation/admin_tickets_screen.dart';
 import 'package:smart_delivery/features/admin/presentation/admin_users_screen.dart';
+import 'package:smart_delivery/features/customer/presentation/addresses_screen.dart';
 
 const _restaurantTabs = [
   RoleTab(Icons.receipt_long_rounded, 'الطلبات'),
@@ -163,6 +164,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/customer/checkout',
         builder: (context, state) => const CheckoutScreen(),
+      ),
+      GoRoute(
+        path: '/customer/addresses',
+        builder: (context, state) => const AddressesScreen(),
       ),
       GoRoute(
         path: '/customer/order/:id',

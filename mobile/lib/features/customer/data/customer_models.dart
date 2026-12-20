@@ -1,17 +1,22 @@
-double _num(Object? v) => v is num ? v.toDouble() : (double.tryParse('$v') ?? 0);
+double _num(Object? v) =>
+    v is num ? v.toDouble() : (double.tryParse('$v') ?? 0);
 
 class CategoryModel {
-  const CategoryModel({required this.id, required this.nameAr, required this.nameEn});
+  const CategoryModel({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+  });
 
   final String id;
   final String nameAr;
   final String nameEn;
 
   factory CategoryModel.fromJson(Map<String, dynamic> j) => CategoryModel(
-        id: j['id'] as String,
-        nameAr: j['nameAr'] as String,
-        nameEn: j['nameEn'] as String,
-      );
+    id: j['id'] as String,
+    nameAr: j['nameAr'] as String,
+    nameEn: j['nameEn'] as String,
+  );
 }
 
 class RestaurantSummary {
@@ -57,8 +62,11 @@ class ExtraModel {
   final String name;
   final double price;
 
-  factory ExtraModel.fromJson(Map<String, dynamic> j) =>
-      ExtraModel(id: j['id'] as String, name: j['name'] as String, price: _num(j['price']));
+  factory ExtraModel.fromJson(Map<String, dynamic> j) => ExtraModel(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    price: _num(j['price']),
+  );
 }
 
 class MenuItemModel {
@@ -79,31 +87,35 @@ class MenuItemModel {
   final List<ExtraModel> extras;
 
   factory MenuItemModel.fromJson(Map<String, dynamic> j) => MenuItemModel(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        description: j['description'] as String?,
-        price: _num(j['price']),
-        isAvailable: (j['isAvailable'] as bool?) ?? true,
-        extras: ((j['extras'] as List?) ?? [])
-            .map((e) => ExtraModel.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    description: j['description'] as String?,
+    price: _num(j['price']),
+    isAvailable: (j['isAvailable'] as bool?) ?? true,
+    extras: ((j['extras'] as List?) ?? [])
+        .map((e) => ExtraModel.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class MenuSectionModel {
-  const MenuSectionModel({required this.id, required this.name, required this.items});
+  const MenuSectionModel({
+    required this.id,
+    required this.name,
+    required this.items,
+  });
 
   final String id;
   final String name;
   final List<MenuItemModel> items;
 
   factory MenuSectionModel.fromJson(Map<String, dynamic> j) => MenuSectionModel(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        items: ((j['items'] as List?) ?? [])
-            .map((e) => MenuItemModel.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    items: ((j['items'] as List?) ?? [])
+        .map((e) => MenuItemModel.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class AddressModel {
@@ -112,23 +124,33 @@ class AddressModel {
     required this.label,
     required this.street,
     required this.isDefault,
+    this.lat,
+    this.lng,
   });
 
   final String id;
   final String label;
   final String street;
   final bool isDefault;
+  final double? lat;
+  final double? lng;
 
   factory AddressModel.fromJson(Map<String, dynamic> j) => AddressModel(
-        id: j['id'] as String,
-        label: j['label'] as String,
-        street: j['street'] as String,
-        isDefault: (j['isDefault'] as bool?) ?? false,
-      );
+    id: j['id'] as String,
+    label: j['label'] as String,
+    street: j['street'] as String,
+    isDefault: (j['isDefault'] as bool?) ?? false,
+    lat: j['lat'] is num ? (j['lat'] as num).toDouble() : null,
+    lng: j['lng'] is num ? (j['lng'] as num).toDouble() : null,
+  );
 }
 
 class CartLine {
-  const CartLine({required this.item, required this.extras, required this.quantity});
+  const CartLine({
+    required this.item,
+    required this.extras,
+    required this.quantity,
+  });
 
   final MenuItemModel item;
   final List<ExtraModel> extras;
@@ -164,13 +186,13 @@ class OrderSummary {
   final int itemsCount;
 
   factory OrderSummary.fromJson(Map<String, dynamic> j) => OrderSummary(
-        id: j['id'] as String,
-        status: j['status'] as String,
-        total: _num(j['total']),
-        createdAt: DateTime.parse(j['createdAt'] as String).toLocal(),
-        restaurantName: (j['restaurant'] as Map<String, dynamic>)['name'] as String,
-        itemsCount: ((j['_count'] as Map<String, dynamic>)['items'] as num).toInt(),
-      );
+    id: j['id'] as String,
+    status: j['status'] as String,
+    total: _num(j['total']),
+    createdAt: DateTime.parse(j['createdAt'] as String).toLocal(),
+    restaurantName: (j['restaurant'] as Map<String, dynamic>)['name'] as String,
+    itemsCount: ((j['_count'] as Map<String, dynamic>)['items'] as num).toInt(),
+  );
 }
 
 class OrderLine {
@@ -189,13 +211,21 @@ class OrderLine {
   factory OrderLine.fromJson(Map<String, dynamic> j) {
     final extras = (j['extras'] as List?) ?? [];
     final quantity = (j['quantity'] as num).toInt();
-    final extrasTotal = extras.fold(0.0, (s, e) => s + _num((e as Map<String, dynamic>)['price']));
+    final extrasTotal = extras.fold(
+      0.0,
+      (s, e) => s + _num((e as Map<String, dynamic>)['price']),
+    );
     return OrderLine(
       name: (j['menuItem'] as Map<String, dynamic>)['name'] as String,
       quantity: quantity,
       lineTotal: (_num(j['unitPrice']) + extrasTotal) * quantity,
       extras: extras
-          .map((e) => ((e as Map<String, dynamic>)['extra'] as Map<String, dynamic>)['name'] as String)
+          .map(
+            (e) =>
+                ((e as Map<String, dynamic>)['extra']
+                        as Map<String, dynamic>)['name']
+                    as String,
+          )
           .toList(),
     );
   }
@@ -208,9 +238,9 @@ class OrderStep {
   final DateTime changedAt;
 
   factory OrderStep.fromJson(Map<String, dynamic> j) => OrderStep(
-        status: j['status'] as String,
-        changedAt: DateTime.parse(j['changedAt'] as String).toLocal(),
-      );
+    status: j['status'] as String,
+    changedAt: DateTime.parse(j['changedAt'] as String).toLocal(),
+  );
 }
 
 class OrderDetails {
@@ -262,7 +292,8 @@ class OrderDetails {
       total: _num(j['total']),
       notes: j['notes'] as String?,
       createdAt: DateTime.parse(j['createdAt'] as String).toLocal(),
-      restaurantName: (j['restaurant'] as Map<String, dynamic>)['name'] as String,
+      restaurantName:
+          (j['restaurant'] as Map<String, dynamic>)['name'] as String,
       street: (j['address'] as Map<String, dynamic>)['street'] as String,
       driverName: driver?['fullName'] as String?,
       driverPhone: driver?['phone'] as String?,
@@ -284,7 +315,7 @@ class WalletModel {
   final int loyaltyPoints;
 
   factory WalletModel.fromJson(Map<String, dynamic> j) => WalletModel(
-        balance: _num(j['balance']),
-        loyaltyPoints: ((j['loyaltyPoints'] as num?) ?? 0).toInt(),
-      );
+    balance: _num(j['balance']),
+    loyaltyPoints: ((j['loyaltyPoints'] as num?) ?? 0).toInt(),
+  );
 }
