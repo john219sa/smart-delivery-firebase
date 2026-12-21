@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smart_delivery/core/theme/app_colors.dart';
-import 'package:smart_delivery/core/theme/app_gradients.dart';
 import 'package:smart_delivery/core/theme/app_text.dart';
+import 'package:smart_delivery/core/theme/dark_palette.dart';
 import 'package:smart_delivery/features/assistant/presentation/assistant_sheet.dart';
 import 'package:smart_delivery/features/customer/application/cart_controller.dart';
 
@@ -16,9 +16,9 @@ class CustomerShell extends ConsumerWidget {
   // branch = رقم الـ branch في app_router.dart. لو null يبقى ده زرار السلة (بيفتح شاشة، مش تبويب)
   static const _items = [
     (icon: Icons.home_rounded, label: 'الرئيسية', branch: 0),
+    (icon: Icons.receipt_long_rounded, label: 'طلباتي', branch: 2),
     (icon: Icons.star_rounded, label: 'المفضلة', branch: 1),
     (icon: Icons.shopping_cart_rounded, label: 'السلة', branch: null),
-    (icon: Icons.receipt_long_rounded, label: 'طلباتي', branch: 2),
     (icon: Icons.person_rounded, label: 'حسابي', branch: 3),
   ];
 
@@ -34,54 +34,46 @@ class CustomerShell extends ConsumerWidget {
       floatingActionButton: AssistantButton(
         onTap: () => showAssistantSheet(context),
       ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Container(
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha(22),
-                blurRadius: 22,
-                offset: const Offset(0, 8),
-              ),
-            ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: DarkColors.nav,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+          border: Border(
+            top: BorderSide(color: AppColors.primary.withAlpha(90)),
           ),
-          child: Row(
-            children: [
-              for (final item in _items)
-                Expanded(
-                  flex:
-                      item.branch != null &&
-                          navigationShell.currentIndex == item.branch
-                      ? 2
-                      : 1,
-                  child: _NavItem(
-                    icon: item.icon,
-                    label: item.label,
-                    selected:
-                        item.branch != null &&
-                        navigationShell.currentIndex == item.branch,
-                    badge: item.branch == null ? cartCount : 0,
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      final branch = item.branch;
-                      if (branch == null) {
-                        context.push('/customer/cart');
-                      } else {
-                        navigationShell.goBranch(
-                          branch,
-                          initialLocation:
-                              branch == navigationShell.currentIndex,
-                        );
-                      }
-                    },
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+            child: Row(
+              children: [
+                for (final item in _items)
+                  Expanded(
+                    child: _NavItem(
+                      icon: item.icon,
+                      label: item.label,
+                      selected:
+                          item.branch != null &&
+                          navigationShell.currentIndex == item.branch,
+                      badge: item.branch == null ? cartCount : 0,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        final branch = item.branch;
+                        if (branch == null) {
+                          context.push('/customer/cart');
+                        } else {
+                          navigationShell.goBranch(
+                            branch,
+                            initialLocation:
+                                branch == navigationShell.currentIndex,
+                          );
+                        }
+                      },
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -106,39 +98,34 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = selected ? AppColors.primary : DarkColors.muted;
+
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOut,
-        height: 50,
-        margin: const EdgeInsets.symmetric(horizontal: 3),
-        decoration: BoxDecoration(
-          gradient: selected
-              ? const LinearGradient(
-                  begin: Alignment.centerRight,
-                  end: Alignment.centerLeft,
-                  colors: AppGradients.button,
-                )
-              : null,
-          borderRadius: BorderRadius.circular(22),
-        ),
-        child: Row(
+      child: SizedBox(
+        height: 58,
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              width: selected ? 26 : 0,
+              height: 3,
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+            const SizedBox(height: 5),
             Stack(
               clipBehavior: Clip.none,
               children: [
-                Icon(
-                  icon,
-                  color: selected ? Colors.white : AppColors.textMuted,
-                  size: 24,
-                ),
+                Icon(icon, color: color, size: 26),
                 if (badge > 0)
                   PositionedDirectional(
-                    top: -7,
-                    end: -9,
+                    top: -6,
+                    end: -10,
                     child: Container(
                       constraints: const BoxConstraints(
                         minWidth: 18,
@@ -149,7 +136,7 @@ class _NavItem extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.primary,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.white, width: 1.5),
+                        border: Border.all(color: DarkColors.nav, width: 1.5),
                       ),
                       child: Text(
                         badge > 99 ? '99+' : '$badge',
@@ -159,17 +146,13 @@ class _NavItem extends StatelessWidget {
                   ),
               ],
             ),
-            if (selected) ...[
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.title(14, color: Colors.white),
-                ),
-              ),
-            ],
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.body(11.5, color: color, weight: FontWeight.w800),
+            ),
           ],
         ),
       ),

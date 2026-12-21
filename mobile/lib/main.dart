@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smart_delivery/core/router/app_router.dart';
 import 'package:smart_delivery/core/theme/app_theme.dart';
 import 'package:smart_delivery/firebase_options.dart';
+import 'package:smart_delivery/core/utils/app_scroll_behavior.dart';
 
 // مفتاح reCAPTCHA v3 للويب (الـ site key). مطلوب بس لما ننشر نسخة الويب (release).
 // أثناء التطوير بنستخدم WebDebugProvider ومش محتاجينه.
@@ -42,6 +43,7 @@ class WasletApp extends ConsumerWidget {
       title: 'وصلت',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      scrollBehavior: const AppScrollBehavior(),
       routerConfig: router,
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],

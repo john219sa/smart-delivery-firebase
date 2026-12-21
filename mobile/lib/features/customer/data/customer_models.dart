@@ -6,16 +6,19 @@ class CategoryModel {
     required this.id,
     required this.nameAr,
     required this.nameEn,
+    this.imageUrl,
   });
 
   final String id;
   final String nameAr;
   final String nameEn;
+  final String? imageUrl;
 
   factory CategoryModel.fromJson(Map<String, dynamic> j) => CategoryModel(
     id: j['id'] as String,
     nameAr: j['nameAr'] as String,
     nameEn: j['nameEn'] as String,
+    imageUrl: j['imageUrl'] as String?,
   );
 }
 
@@ -29,6 +32,7 @@ class RestaurantSummary {
     this.description,
     this.categoryEn,
     this.categoryAr,
+    this.coverUrl,
   });
 
   final String id;
@@ -39,6 +43,7 @@ class RestaurantSummary {
   final double deliveryFee;
   final String? categoryEn;
   final String? categoryAr;
+  final String? coverUrl;
 
   factory RestaurantSummary.fromJson(Map<String, dynamic> j) {
     final category = j['category'] as Map<String, dynamic>?;
@@ -51,6 +56,7 @@ class RestaurantSummary {
       deliveryFee: _num(j['deliveryFee']),
       categoryEn: category?['nameEn'] as String?,
       categoryAr: category?['nameAr'] as String?,
+      coverUrl: j['coverUrl'] as String?,
     );
   }
 }
