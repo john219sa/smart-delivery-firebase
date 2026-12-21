@@ -84,7 +84,7 @@ class _RestaurantOrdersScreenState extends ConsumerState<RestaurantOrdersScreen>
                           duration: const Duration(milliseconds: 200),
                           padding: const EdgeInsets.symmetric(vertical: 11),
                           decoration: BoxDecoration(
-                            color: _tab == i ? AppColors.text : Colors.white,
+                            color: _tab == i ? AppColors.primary : AppColors.surface,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: _tab == i ? AppColors.text : AppColors.border),
                           ),

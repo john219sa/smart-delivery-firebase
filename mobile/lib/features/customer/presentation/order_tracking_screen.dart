@@ -380,7 +380,7 @@ class _TimelineRow extends StatelessWidget {
                     gradient: done
                         ? const LinearGradient(colors: AppGradients.button)
                         : null,
-                    color: done ? null : const Color(0xFFEFE6DC),
+                    color: done ? null : AppColors.border,
                     boxShadow: current
                         ? [
                             BoxShadow(
@@ -393,7 +393,7 @@ class _TimelineRow extends StatelessWidget {
                   child: Icon(
                     done ? Icons.check_rounded : Icons.circle,
                     size: done ? 17 : 8,
-                    color: done ? Colors.white : const Color(0xFFD5C7B8),
+                    color: done ? Colors.white : AppColors.textMuted,
                   ),
                 ),
                 if (!last)
@@ -404,7 +404,7 @@ class _TimelineRow extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: done
                             ? AppColors.primary.withAlpha(120)
-                            : const Color(0xFFEFE6DC),
+                            : AppColors.border,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),

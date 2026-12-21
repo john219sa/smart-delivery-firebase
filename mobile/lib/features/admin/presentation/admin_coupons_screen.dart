@@ -81,7 +81,7 @@ class AdminCouponsScreen extends ConsumerWidget {
                           Switch(
                             value: c.isActive,
                             activeTrackColor: AppColors.success,
-                            inactiveTrackColor: const Color(0xFFE5D9CC),
+                            inactiveTrackColor: AppColors.border,
                             onChanged: (v) async {
                               try {
                                 await ref.read(adminRepositoryProvider).setCouponActive(c.id, v);
@@ -174,7 +174,7 @@ class _CouponSheetState extends ConsumerState<_CouponSheet> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         gradient: _type == t.$1 ? const LinearGradient(colors: AppGradients.button) : null,
-                        color: _type == t.$1 ? null : const Color(0xFFFFFCF8),
+                        color: _type == t.$1 ? null : AppColors.field,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: _type == t.$1 ? Colors.transparent : AppColors.border),
                       ),

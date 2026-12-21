@@ -270,7 +270,7 @@ class _ChoiceCard extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: selected ? AppColors.primary.withAlpha(18) : Colors.white,
+            color: selected ? AppColors.primary.withAlpha(18) : AppColors.surface,
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
               color: selected ? AppColors.primary : AppColors.border,

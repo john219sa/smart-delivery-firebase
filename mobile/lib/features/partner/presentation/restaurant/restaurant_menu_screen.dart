@@ -156,7 +156,7 @@ class _ItemRow extends ConsumerWidget {
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFCF8),
+        color: AppColors.field,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.border),
       ),
@@ -184,7 +184,7 @@ class _ItemRow extends ConsumerWidget {
           Switch(
             value: item.isAvailable,
             activeTrackColor: AppColors.primary,
-            inactiveTrackColor: const Color(0xFFE5D9CC),
+            inactiveTrackColor: AppColors.border,
             onChanged: (v) async {
               try {
                 await ref.read(partnerRepositoryProvider).updateItem(item.id, {'isAvailable': v});

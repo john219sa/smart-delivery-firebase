@@ -368,7 +368,7 @@ class _TopupSheetState extends ConsumerState<_TopupSheet> {
                     gradient: _amount == a
                         ? const LinearGradient(colors: AppGradients.button)
                         : null,
-                    color: _amount == a ? null : const Color(0xFFFFFCF8),
+                    color: _amount == a ? null : AppColors.field,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: _amount == a

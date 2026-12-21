@@ -79,7 +79,7 @@ class _AdminApplicationsScreenState extends ConsumerState<AdminApplicationsScree
                 duration: const Duration(milliseconds: 200),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 decoration: BoxDecoration(
-                  color: _tab == i ? AppColors.text : Colors.white,
+                  color: _tab == i ? AppColors.primary : AppColors.surface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: _tab == i ? AppColors.text : AppColors.border),
                 ),

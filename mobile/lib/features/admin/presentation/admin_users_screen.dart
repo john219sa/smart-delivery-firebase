@@ -71,15 +71,15 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                 hintStyle: AppText.body(14, color: const Color(0xFF9C9086)),
                 prefixIcon: const Icon(Icons.search_rounded, color: AppColors.primary),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: AppColors.field,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(26),
-                  borderSide: const BorderSide(color: Color(0xFFE8D9C8)),
+                  borderSide: const BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(26),
-                  borderSide: const BorderSide(color: Color(0xFFE8D9C8)),
+                  borderSide: const BorderSide(color: AppColors.border),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(26),
@@ -110,7 +110,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: _role == r.$1 ? AppColors.text : Colors.white,
+                          color: _role == r.$1 ? AppColors.primary : AppColors.surface,
                           borderRadius: BorderRadius.circular(18),
                           border: Border.all(color: _role == r.$1 ? AppColors.text : AppColors.border),
                         ),
@@ -180,7 +180,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                                   Switch(
                                     value: u.isActive,
                                     activeTrackColor: AppColors.success,
-                                    inactiveTrackColor: const Color(0xFFE5D9CC),
+                                    inactiveTrackColor: AppColors.border,
                                     onChanged: (v) => _toggle(u, v),
                                   ),
                               ],

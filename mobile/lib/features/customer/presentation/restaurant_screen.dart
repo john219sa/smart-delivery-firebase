@@ -409,7 +409,7 @@ class _ItemSheetState extends ConsumerState<_ItemSheet> {
                 decoration: BoxDecoration(
                   color: _extraIds.contains(extra.id)
                       ? AppColors.primary.withAlpha(20)
-                      : const Color(0xFFFFFCF8),
+                      : AppColors.field,
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(
                     color: _extraIds.contains(extra.id)
@@ -526,7 +526,7 @@ class _QtyButton extends StatelessWidget {
         width: 42,
         height: 42,
         decoration: BoxDecoration(
-          color: filled ? AppColors.primary : const Color(0xFFFFFCF8),
+          color: filled ? AppColors.primary : AppColors.field,
           shape: BoxShape.circle,
           border: Border.all(
             color: filled ? AppColors.primary : AppColors.border,

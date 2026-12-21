@@ -145,7 +145,7 @@ class _DriverApplyScreenState extends ConsumerState<DriverApplyScreen> {
                               duration: const Duration(milliseconds: 200),
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               decoration: BoxDecoration(
-                                color: _vehicle == v.$1 ? AppColors.primary : Colors.white,
+                                color: _vehicle == v.$1 ? AppColors.primary : AppColors.surface,
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(color: _vehicle == v.$1 ? AppColors.primary : AppColors.border),
                               ),

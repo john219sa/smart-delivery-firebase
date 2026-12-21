@@ -129,7 +129,7 @@ class _TicketSheet extends ConsumerWidget {
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFFCF8),
+            color: AppColors.field,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppColors.border),
           ),

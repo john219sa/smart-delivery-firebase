@@ -123,15 +123,15 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                 decoration: InputDecoration(
                                   hintText: 'اكتب الكود',
                                   filled: true,
-                                  fillColor: const Color(0xFFFFFCF8),
+                                  fillColor: AppColors.field,
                                   contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(24),
-                                    borderSide: const BorderSide(color: Color(0xFFE8D9C8)),
+                                    borderSide: const BorderSide(color: AppColors.border),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(24),
-                                    borderSide: const BorderSide(color: Color(0xFFE8D9C8)),
+                                    borderSide: const BorderSide(color: AppColors.border),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(24),
@@ -218,7 +218,7 @@ class _CartLineTile extends ConsumerWidget {
             ),
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFFFFFCF8),
+                color: AppColors.field,
                 borderRadius: BorderRadius.circular(22),
                 border: Border.all(color: AppColors.border),
               ),

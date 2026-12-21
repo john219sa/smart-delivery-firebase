@@ -164,7 +164,7 @@ class _RestaurantApplyScreenState extends ConsumerState<RestaurantApplyScreen> {
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                             decoration: BoxDecoration(
-                              color: _categoryId == c.id ? AppColors.primary : Colors.white,
+                              color: _categoryId == c.id ? AppColors.primary : AppColors.surface,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(color: _categoryId == c.id ? AppColors.primary : AppColors.border),
                             ),

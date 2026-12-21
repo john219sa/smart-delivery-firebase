@@ -113,7 +113,7 @@ class SwitchCard extends StatelessWidget {
                 colors: AppGradients.sunrise,
               )
             : null,
-        color: value ? null : Colors.white,
+        color: value ? null : AppColors.surface,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: value ? Colors.transparent : AppColors.border),
         boxShadow: [
@@ -149,7 +149,7 @@ class SwitchCard extends StatelessWidget {
             value: value,
             onChanged: onChanged,
             activeTrackColor: AppColors.primaryDark,
-            inactiveTrackColor: const Color(0xFFE5D9CC),
+            inactiveTrackColor: AppColors.border,
           ),
         ],
       ),
