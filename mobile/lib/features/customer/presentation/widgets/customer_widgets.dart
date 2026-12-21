@@ -9,18 +9,23 @@ import 'package:smart_delivery/features/customer/application/cart_controller.dar
 import 'package:smart_delivery/features/customer/domain/order_status.dart';
 
 IconData categoryIcon(String? nameEn) => switch (nameEn) {
-      'Burgers' => Icons.lunch_dining_rounded,
-      'Pizza' => Icons.local_pizza_rounded,
-      'Chicken' => Icons.set_meal_rounded,
-      'Egyptian' => Icons.ramen_dining_rounded,
-      'Desserts' => Icons.icecream_rounded,
-      'Healthy' => Icons.eco_rounded,
-      _ => Icons.restaurant_rounded,
-    };
+  'Burgers' => Icons.lunch_dining_rounded,
+  'Pizza' => Icons.local_pizza_rounded,
+  'Chicken' => Icons.set_meal_rounded,
+  'Egyptian' => Icons.ramen_dining_rounded,
+  'Desserts' => Icons.icecream_rounded,
+  'Healthy' => Icons.eco_rounded,
+  _ => Icons.restaurant_rounded,
+};
 
 // Gradient cover with a big category icon (used until real photos are added)
 class FoodCover extends StatelessWidget {
-  const FoodCover({super.key, required this.categoryEn, required this.height, this.borderRadius});
+  const FoodCover({
+    super.key,
+    required this.categoryEn,
+    required this.height,
+    this.borderRadius,
+  });
 
   final String? categoryEn;
   final double height;
@@ -35,7 +40,9 @@ class FoodCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final index = (categoryEn ?? '').codeUnits.fold<int>(0, (a, b) => a + b) % _palettes.length;
+    final index =
+        (categoryEn ?? '').codeUnits.fold<int>(0, (a, b) => a + b) %
+        _palettes.length;
 
     return ClipRRect(
       borderRadius: borderRadius ?? BorderRadius.zero,
@@ -57,9 +64,19 @@ class FoodCover extends StatelessWidget {
             Positioned(
               right: -20,
               bottom: -26,
-              child: Icon(categoryIcon(categoryEn), size: height * 0.95, color: Colors.white.withAlpha(36)),
+              child: Icon(
+                categoryIcon(categoryEn),
+                size: height * 0.95,
+                color: Colors.white.withAlpha(36),
+              ),
             ),
-            Center(child: Icon(categoryIcon(categoryEn), size: height * 0.36, color: Colors.white)),
+            Center(
+              child: Icon(
+                categoryIcon(categoryEn),
+                size: height * 0.36,
+                color: Colors.white,
+              ),
+            ),
           ],
         ),
       ),
@@ -87,7 +104,11 @@ class RatingPill extends StatelessWidget {
           const SizedBox(width: 3),
           Text(
             rating == 0 ? 'جديد' : rating.toStringAsFixed(1),
-            style: AppText.body(13, color: AppColors.text, weight: FontWeight.w800),
+            style: AppText.body(
+              13,
+              color: AppColors.text,
+              weight: FontWeight.w800,
+            ),
           ),
         ],
       ),
@@ -105,13 +126,19 @@ class StatusBadge extends StatelessWidget {
     final color = statusColor(status);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(color: color.withAlpha(30), borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(
+        color: color.withAlpha(30),
+        borderRadius: BorderRadius.circular(14),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(statusIcon(status), color: color, size: 16),
           const SizedBox(width: 5),
-          Text(statusLabel(status), style: AppText.body(12.5, color: color, weight: FontWeight.w800)),
+          Text(
+            statusLabel(status),
+            style: AppText.body(12.5, color: color, weight: FontWeight.w800),
+          ),
         ],
       ),
     );
@@ -133,7 +160,13 @@ class LoadingView extends StatelessWidget {
 }
 
 class EmptyView extends StatelessWidget {
-  const EmptyView({super.key, required this.icon, required this.title, this.subtitle, this.action});
+  const EmptyView({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.action,
+  });
 
   final IconData icon;
   final String title;
@@ -151,14 +184,21 @@ class EmptyView extends StatelessWidget {
             Container(
               width: 96,
               height: 96,
-              decoration: BoxDecoration(color: AppColors.primary.withAlpha(25), shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withAlpha(25),
+                shape: BoxShape.circle,
+              ),
               child: Icon(icon, size: 46, color: AppColors.primary),
             ),
             const SizedBox(height: 16),
             Text(title, textAlign: TextAlign.center, style: AppText.title(19)),
             if (subtitle != null) ...[
               const SizedBox(height: 6),
-              Text(subtitle!, textAlign: TextAlign.center, style: AppText.body(14)),
+              Text(
+                subtitle!,
+                textAlign: TextAlign.center,
+                style: AppText.body(14),
+              ),
             ],
             if (action != null) ...[const SizedBox(height: 18), action!],
           ],
@@ -176,7 +216,9 @@ class ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final message = error is ApiException ? (error as ApiException).message : 'حصل خطأ، حاول تاني';
+    final message = error is ApiException
+        ? (error as ApiException).message
+        : 'حصل خطأ، حاول تاني';
     return EmptyView(
       icon: Icons.wifi_off_rounded,
       title: message,
@@ -215,7 +257,11 @@ class CartBar extends ConsumerWidget {
             ),
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
-              BoxShadow(color: AppColors.primary.withAlpha(100), blurRadius: 18, offset: const Offset(0, 8)),
+              BoxShadow(
+                color: AppColors.primary.withAlpha(100),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
             ],
           ),
           child: Row(
@@ -224,13 +270,22 @@ class CartBar extends ConsumerWidget {
                 width: 32,
                 height: 32,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: Colors.white.withAlpha(60), shape: BoxShape.circle),
-                child: Text('${cart.count}', style: AppText.title(15, color: Colors.white)),
+                decoration: BoxDecoration(
+                  color: Colors.white.withAlpha(60),
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  '${cart.count}',
+                  style: AppText.title(15, color: Colors.white),
+                ),
               ),
               const SizedBox(width: 12),
               Text('عرض السلة', style: AppText.title(16, color: Colors.white)),
               const Spacer(),
-              Text(egp(cart.subtotal), style: AppText.title(16, color: Colors.white)),
+              Text(
+                egp(cart.subtotal),
+                style: AppText.title(16, color: Colors.white),
+              ),
             ],
           ),
         ),
@@ -249,9 +304,10 @@ class SheetContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        border: Border(top: BorderSide(color: AppColors.primary.withAlpha(90))),
       ),
       child: SafeArea(
         top: false,
@@ -261,7 +317,10 @@ class SheetContainer extends StatelessWidget {
             Container(
               width: 44,
               height: 5,
-              decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(5)),
+              decoration: BoxDecoration(
+                color: AppColors.border,
+                borderRadius: BorderRadius.circular(5),
+              ),
             ),
             const SizedBox(height: 16),
             Flexible(child: SingleChildScrollView(child: child)),
@@ -292,7 +351,12 @@ void showSnack(BuildContext context, String message) {
 
 // Card used across the customer screens
 class AppCard extends StatelessWidget {
-  const AppCard({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.onTap});
+  const AppCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.onTap,
+  });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -305,11 +369,9 @@ class AppCard extends StatelessWidget {
       child: Container(
         padding: padding,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(24),
-          boxShadow: [
-            BoxShadow(color: const Color(0xFF8A5A2B).withAlpha(24), blurRadius: 18, offset: const Offset(0, 8)),
-          ],
+          border: Border.all(color: AppColors.border),
         ),
         child: child,
       ),
@@ -318,7 +380,13 @@ class AppCard extends StatelessWidget {
 }
 
 class PriceRow extends StatelessWidget {
-  const PriceRow(this.label, this.value, {super.key, this.bold = false, this.color});
+  const PriceRow(
+    this.label,
+    this.value, {
+    super.key,
+    this.bold = false,
+    this.color,
+  });
 
   final String label;
   final String value;
@@ -329,7 +397,11 @@ class PriceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = bold
         ? AppText.title(17, color: color ?? AppColors.text)
-        : AppText.body(14, color: color ?? AppColors.text, weight: FontWeight.w600);
+        : AppText.body(
+            14,
+            color: color ?? AppColors.text,
+            weight: FontWeight.w600,
+          );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -343,14 +415,15 @@ class PriceRow extends StatelessWidget {
   }
 }
 
-String shortId(String id) => id.replaceAll('-', '').substring(0, 6).toUpperCase();
+String shortId(String id) =>
+    id.replaceAll('-', '').substring(0, 6).toUpperCase();
 
 String paymentLabel(String m) => switch (m) {
-      'CASH' => 'كاش عند الاستلام',
-      'WALLET' => 'من المحفظة',
-      'CARD' => 'بطاقة',
-      _ => m,
-    };
+  'CASH' => 'كاش عند الاستلام',
+  'WALLET' => 'من المحفظة',
+  'CARD' => 'بطاقة',
+  _ => m,
+};
 
 String userInitial(String name) => name.trim().isEmpty ? '؟' : name.trim()[0];
 

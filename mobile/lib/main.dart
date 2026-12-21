@@ -42,7 +42,7 @@ class WasletApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'وصلت',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
+      theme: AppTheme.dark,
       scrollBehavior: const AppScrollBehavior(),
       routerConfig: router,
       locale: const Locale('ar'),

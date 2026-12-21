@@ -25,7 +25,8 @@ class AppTextField extends StatelessWidget {
   final Widget? suffix;
   final TextInputAction? textInputAction;
 
-  OutlineInputBorder _border(Color color, {double width = 1.1}) => OutlineInputBorder(
+  OutlineInputBorder _border(Color color, {double width = 1.1}) =>
+      OutlineInputBorder(
         borderRadius: BorderRadius.circular(30),
         borderSide: BorderSide(color: color, width: width),
       );
@@ -42,14 +43,19 @@ class AppTextField extends StatelessWidget {
       style: AppText.body(15, color: AppColors.text, weight: FontWeight.w600),
       decoration: InputDecoration(
         hintText: label,
-        hintStyle: AppText.body(14.5, color: const Color(0xFF9C9086)),
-        prefixIcon: icon == null ? null : Icon(icon, color: AppColors.text, size: 22),
+        hintStyle: AppText.body(14.5, color: AppColors.textMuted),
+        prefixIcon: icon == null
+            ? null
+            : Icon(icon, color: AppColors.textMuted, size: 22),
         suffixIcon: suffix,
         filled: true,
-        fillColor: const Color(0xFFFFFCF8),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
-        border: _border(const Color(0xFFE8D9C8)),
-        enabledBorder: _border(const Color(0xFFE8D9C8)),
+        fillColor: AppColors.field,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 22,
+          vertical: 18,
+        ),
+        border: _border(AppColors.border),
+        enabledBorder: _border(AppColors.border),
         focusedBorder: _border(AppColors.primary, width: 1.8),
         errorBorder: _border(AppColors.error),
         focusedErrorBorder: _border(AppColors.error, width: 1.8),
