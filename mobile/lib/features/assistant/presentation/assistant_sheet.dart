@@ -160,6 +160,12 @@ class _AssistantSheetState extends ConsumerState<_AssistantSheet> {
     router.push('/customer/restaurant/${item.restaurantId}');
   }
 
+  OutlineInputBorder _inputBorder(Color color, {double width = 1}) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(26),
+        borderSide: BorderSide(color: color, width: width),
+      );
+
   @override
   Widget build(BuildContext context) {
     // بنراقب الـ provider عشان نفس الجلسة تفضل عايشة طول ما الشات مفتوح
@@ -168,9 +174,10 @@ class _AssistantSheetState extends ConsumerState<_AssistantSheet> {
     final showQuickPrompts = _messages.length == 1 && !_loading;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.background,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        border: Border(top: BorderSide(color: AppColors.primary.withAlpha(90))),
       ),
       child: SafeArea(
         top: false,
@@ -252,7 +259,7 @@ class _AssistantSheetState extends ConsumerState<_AssistantSheet> {
                             vertical: 9,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.surface,
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(color: AppColors.border),
                           ),
@@ -287,40 +294,19 @@ class _AssistantSheetState extends ConsumerState<_AssistantSheet> {
                       ),
                       decoration: InputDecoration(
                         hintText: 'اكتب هنا... مثلاً: معايا 50 جنيه',
-                        hintStyle: AppText.body(
-                          14,
-                          color: const Color(0xFF9C9086),
-                        ),
+                        hintStyle: AppText.body(14, color: AppColors.textMuted),
                         filled: true,
-                        fillColor: Colors.white,
+                        fillColor: AppColors.field,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 18,
                           vertical: 14,
                         ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(26),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE8D9C8),
-                          ),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(26),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE8D9C8),
-                          ),
-                        ),
-                        disabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(26),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE8D9C8),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(26),
-                          borderSide: const BorderSide(
-                            color: AppColors.primary,
-                            width: 1.8,
-                          ),
+                        border: _inputBorder(AppColors.border),
+                        enabledBorder: _inputBorder(AppColors.border),
+                        disabledBorder: _inputBorder(AppColors.border),
+                        focusedBorder: _inputBorder(
+                          AppColors.primary,
+                          width: 1.8,
                         ),
                       ),
                     ),
@@ -374,7 +360,7 @@ class _MessageBlock extends StatelessWidget {
       bubbleColor = AppColors.error.withAlpha(28);
       textColor = AppColors.error;
     } else {
-      bubbleColor = Colors.white;
+      bubbleColor = AppColors.surface;
       textColor = AppColors.text;
     }
 
@@ -392,15 +378,9 @@ class _MessageBlock extends StatelessWidget {
               decoration: BoxDecoration(
                 color: bubbleColor,
                 borderRadius: BorderRadius.circular(20),
-                boxShadow: msg.isUser || msg.isError
-                    ? const []
-                    : [
-                        BoxShadow(
-                          color: const Color(0xFF8A5A2B).withAlpha(20),
-                          blurRadius: 12,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
+                border: msg.isUser || msg.isError
+                    ? null
+                    : Border.all(color: AppColors.border),
               ),
               child: Text(
                 msg.text,
@@ -443,9 +423,9 @@ class _SuggestionCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.primary.withAlpha(70)),
+          border: Border.all(color: AppColors.primary.withAlpha(110)),
         ),
         child: Row(
           children: [
@@ -516,8 +496,9 @@ class _TypingBubble extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.border),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
