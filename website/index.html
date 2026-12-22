@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waslet | كل مطاعمك المفضلة في تطبيق واحد</title>
+  <meta name="description" content="اكتشف Waslet، تطبيق توصيل الطعام الذي يجمع المطاعم والعملاء وسائقي التوصيل في مكان واحد. حمّل التطبيق الآن.">
+  <meta name="theme-color" content="#0B0908">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="Waslet | كل مطاعمك المفضلة في تطبيق واحد">
+  <meta property="og:description" content="المطاعم والعملاء وسائقي التوصيل في تطبيق واحد.">
+  <link rel="icon" href="assets/images/waslet-favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="7" r="2.6"/><path d="M3 23a13 13 0 0 1 26 0z"/><rect x="1.5" y="25" width="29" height="3.4" rx="1.7"/></svg><bdi class="en">Waslet</bdi></a>
+      <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#users">المستخدمين</a>
+        <a href="#features">المميزات</a>
+        <a href="#download">تحميل التطبيق</a>
+      </nav>
+      <a href="#download" class="btn btn-primary btn-small" data-download>حمّل التطبيق</a>
+      <button type="button" class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="القائمة"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div>
+          <h1>كل مطاعمك المفضلة... <span class="accent">في تطبيق واحد!</span></h1>
+          <p class="lead"><bdi class="en">Waslet</bdi> بيجمعلك المطاعم والأكلات اللي بتحبها في مكان واحد، وبيسهّل عليك الطلب والتوصيل لحد باب بيتك.</p>
+          <div class="actions">
+            <a href="#download" class="btn btn-primary" data-download><svg class="icon-android" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v8a2 2 0 0 1-2 2h-1v3h-2v-3h-4v3H8v-3H7a2 2 0 0 1-2-2zM2 10h2v7H2zm18 0h2v7h-2zM5 9a7 7 0 0 1 3.200-5.900L7 1.300l1-.600 1.300 2.100a7.400 7.400 0 0 1 5.400 0L16 .7l1 .600-1.200 1.800A7 7 0 0 1 19 9z"/></svg>حمّل التطبيق الآن</a>
+            <a href="#users" class="btn btn-outline">اكتشف <bdi class="en">Waslet</bdi></a>
+          </div>
+          <ul class="chips">
+              <li>مطاعم متنوعة</li>
+              <li>طلب سهل وسريع</li>
+              <li>متابعة الطلب</li>
+              <li>مكافآت ونقاط ولاء</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <figure class="phone floating">
+            <div class="phone-screen">
+              <span class="shot-missing">ضع الصورة هنا<br><bdi class="en">customer-home.png</bdi></span>
+              <img src="assets/images/customer-home.png" alt="الشاشة الرئيسية للعميل في تطبيق Waslet" data-shot>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="users">
+      <div class="container">
+        <h2 class="title"><bdi class="en">Waslet</bdi> لمين؟</h2>
+        <div class="users">
+        <article class="user-card reveal" id="restaurants">
+          <div class="user-visual"><svg viewBox="0 0 320 240" role="img" aria-label="رسم توضيحي لمطعم">
+            <circle cx="160" cy="120" r="108" fill="#FF701C" opacity=".12"/>
+            <rect x="70" y="95" width="180" height="110" rx="10" fill="#2A211C"/>
+            <path d="M58 98l20-45h164l20 45z" fill="#FF701C"/>
+            <path d="M58 98q17 24 34 0q17 24 34 0q17 24 34 0q17 24 34 0q17 24 34 0q17 24 34 0z" fill="#D94B13"/>
+            <rect x="92" y="132" width="62" height="45" rx="6" fill="#FFB36B"/>
+            <rect x="178" y="132" width="46" height="73" rx="6" fill="#12100F"/>
+            <circle cx="188" cy="170" r="3" fill="#FF8A37"/>
+            <rect x="48" y="205" width="224" height="6" rx="3" fill="#3A2B23"/>
+          </svg></div>
+          <div class="user-body">
+            <h3>عندك مطعم؟ خلّي زباين أكتر يعرفوك!</h3>
+            <p>مع <bdi class="en">Waslet</bdi>، مطعمك يقدر يوصل لعملاء أكتر في منطقتك. اعرض المنيو بتاعك واستقبل الطلبات بسهولة من خلال تطبيق واحد.</p>
+            <ul class="checks">
+              <li>اعرض منتجاتك ومنيو مطعمك.</li>
+              <li>استقبل طلبات جديدة.</li>
+              <li>وسّع قاعدة عملائك.</li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-signup="restaurant">سجّل مطعمك الآن</button>
+          </div>
+        </article>
+        <article class="user-card reveal" id="drivers">
+          <div class="user-visual"><svg viewBox="0 0 320 240" role="img" aria-label="رسم توضيحي لدراجة توصيل">
+            <circle cx="160" cy="120" r="108" fill="#FF701C" opacity=".12"/>
+            <rect x="62" y="70" width="78" height="70" rx="12" fill="#FF701C"/>
+            <path d="M82 115a19 19 0 0 1 38 0z" fill="#fff"/><circle cx="101" cy="92" r="4" fill="#fff"/><rect x="78" y="118" width="46" height="5" rx="2.5" fill="#fff"/>
+            <path d="M70 165q5-28 40-25h55l20 25h25l-10-65h-20" fill="none" stroke="#FF8A37" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="90" cy="180" r="25" fill="#12100F" stroke="#F8F3ED" stroke-width="8"/>
+            <circle cx="232" cy="180" r="25" fill="#12100F" stroke="#F8F3ED" stroke-width="8"/>
+            <rect x="40" y="209" width="244" height="6" rx="3" fill="#3A2B23"/>
+          </svg></div>
+          <div class="user-body">
+            <h3>بتدور على فرصة شغل؟ انضم لفريق <bdi class="en">Waslet</bdi>!</h3>
+            <p>لو بتحب الحركة وبتدور على فرصة عمل في مجال التوصيل، انضم لفريق <bdi class="en">Waslet</bdi> وساعد المطاعم توصل الطلبات للعملاء.</p>
+            <ul class="checks">
+              <li>فرص عمل في التوصيل.</li>
+              <li>استقبل طلبات التوصيل.</li>
+              <li>انضم لشبكة المطاعم والعملاء.</li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-signup="driver">انضم كسائق</button>
+          </div>
+        </article>
+        <article class="user-card reveal" id="customers">
+          <div class="user-visual"><figure class="phone phone-small">
+            <div class="phone-screen">
+              <span class="shot-missing">ضع الصورة هنا<br><bdi class="en">customer-home.png</bdi></span>
+              <img src="assets/images/customer-home.png" alt="الشاشة الرئيسية للعميل في تطبيق Waslet" data-shot loading="lazy">
+            </div>
+          </figure></div>
+          <div class="user-body">
+            <h3>زهقت من تحميل 100 أبلكيشن لـ100 مطعم؟</h3>
+            <p>مع <bdi class="en">Waslet</bdi> هتلاقي مطاعمك المفضلة وأكلات متنوعة في تطبيق واحد. اختار أكلك، اطلب بسهولة، وتابع طلبك لحد باب البيت.</p>
+            <ul class="checks">
+              <li>اكتشف مطاعم مختلفة.</li>
+              <li>اطلب أكلك بسهولة.</li>
+              <li>تابع طلبك واستمتع بالنقاط والمكافآت.</li>
+            </ul>
+            <a href="#download" class="btn btn-primary" data-download>ابدأ اطلب دلوقتي</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="title">مميزات التطبيق</h2>
+        <ul class="features">
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">🍽️</span><h3>تصفح المطاعم والمنيو</h3><p>شوف المطاعم وقوائم الأكل بسهولة.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">🛒</span><h3>سلة وطلب سهل</h3><p>ضيف أكلك للسلة واطلب في خطوات بسيطة.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">📦</span><h3>متابعة الطلب</h3><p>تابع حالة طلبك من مكانك.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">👛</span><h3>محفظة ونقاط ولاء</h3><p>رصيدك ونقاطك في مكان واحد.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">🎟️</span><h3>كوبونات وعروض</h3><p>استفيد من الخصومات والعروض.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">❤️</span><h3>المفضلة</h3><p>احفظ مطاعمك وأكلاتك المفضلة.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">🏠</span><h3>أكتر من عنوان</h3><p>احفظ عناوين التوصيل بتاعتك.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">📍</span><h3>تحديد الموقع</h3><p>حدد مكانك الحالي بالـ <bdi class="en">GPS</bdi>.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">⭐</span><h3>تقييمات ومراجعات</h3><p>قيّم تجربتك وشوف آراء غيرك.</p></li>
+          <li class="feature reveal"><span class="feature-icon" aria-hidden="true">🤖</span><h3>مساعد ذكي بـ <bdi class="en">Gemini</bdi></h3><p>مساعد ذكي يقترحلك أكلات مناسبة حسب ميزانيتك ورغبتك.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section alt" id="preview">
+      <div class="container">
+        <h2 class="title">التطبيق من جوه</h2>
+        <div class="previews">
+          <figure class="phone reveal">
+            <div class="phone-screen">
+              <span class="shot-missing">ضع الصورة هنا<br><bdi class="en">customer-home.png</bdi></span>
+              <img src="assets/images/customer-home.png" alt="الشاشة الرئيسية للعميل" data-shot loading="lazy">
+            </div>
+          </figure>
+          <figure class="phone reveal">
+            <div class="phone-screen">
+              <span class="shot-missing">ضع الصورة هنا<br><bdi class="en">customer-account.jpg</bdi></span>
+              <img src="assets/images/customer-account.jpg" alt="شاشة حساب العميل والمحفظة" data-shot loading="lazy">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container cta reveal">
+        <h2>جاهز تجرب <bdi class="en">Waslet</bdi>؟</h2>
+        <p>كل اللي بتحبه من الأكل والمطاعم في تطبيق واحد. حمّل <bdi class="en">Waslet</bdi> وابدأ تجربتك دلوقتي!</p>
+        <a href="#download" class="btn btn-light" data-download><svg class="icon-android" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v8a2 2 0 0 1-2 2h-1v3h-2v-3h-4v3H8v-3H7a2 2 0 0 1-2-2zM2 10h2v7H2zm18 0h2v7h-2zM5 9a7 7 0 0 1 3.200-5.900L7 1.300l1-.600 1.300 2.100a7.400 7.400 0 0 1 5.400 0L16 .7l1 .600-1.200 1.800A7 7 0 0 1 19 9z"/></svg>تحميل التطبيق للأندرويد</a>
+        <small><bdi class="en">Android APK</bdi> – تحميل مباشر</small>
+        <small>قد لا تتوفر ميزة المساعد الذكي في النسخة المثبتة يدويًا من ملف <bdi class="en">APK</bdi>.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="7" r="2.6"/><path d="M3 23a13 13 0 0 1 26 0z"/><rect x="1.5" y="25" width="29" height="3.4" rx="1.7"/></svg><bdi class="en">Waslet</bdi></a>
+      <p>تطبيق توصيل أكل بيجمع المطاعم والعملاء وسائقي التوصيل في مكان واحد.</p>
+      <nav class="footer-nav" aria-label="روابط الفوتر">
+        <a href="#home">الرئيسية</a>
+        <a href="#users">المستخدمين</a>
+        <a href="#features">المميزات</a>
+        <a href="#download">تحميل التطبيق</a>
+        <a href="#download" data-download>تحميل <bdi class="en">APK</bdi></a>
+      </nav>
+      <p class="en">© 2026 Waslet. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
